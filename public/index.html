@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeliverabilityX — DNS / SPF / DKIM / DMARC / STARTTLS Auditor</title>
+  <link rel="stylesheet" href="./kits.css?v=skin2">
+  <link rel="stylesheet" href="./app.css?v=skin2">
+</head>
+<body>
+  <div class="dx-shell">
+    <header class="dx-header">
+      <div class="dx-brand">
+        <div class="dx-logo" aria-hidden="true">DX</div>
+        <div>
+          <div class="dx-title-row">
+            <h1>DeliverabilityX</h1>
+            <span class="dx-pill dx-pill-cyan">0 npm deps</span>
+            <span class="dx-pill dx-pill-emerald">Node 20+ native</span>
+          </div>
+          <p class="dx-subtitle">DNS / SPF (RFC 7208) / DKIM / DMARC / MX / SMTP STARTTLS auditor with ready-to-use copy-paste DNS patches</p>
+        </div>
+      </div>
+      <div class="dx-header-actions">
+        <a id="hub-link" class="dx-hub-link" href="https://emailmakerserg.github.io/" data-telemetry="hub_click">← Portfolio</a>
+      </div>
+    </header>
+
+    <section class="dx-hero">
+      <form id="scan-form" class="dx-scan-form" autocomplete="off">
+        <div class="dx-input-group">
+          <input
+            id="domain-input"
+            name="domain"
+            type="text"
+            class="dx-domain-input"
+            placeholder="Enter your company domain, e.g. github.com, stripe.com..."
+            required
+            maxlength="253"
+            spellcheck="false"
+          >
+          <input
+            id="selector-input"
+            name="dkimSelector"
+            type="text"
+            class="dx-selector-input"
+            placeholder="DKIM selector (opt.)"
+            maxlength="63"
+            spellcheck="false"
+            title="Optional custom DKIM selector; 8 common selectors are probed automatically by default"
+          >
+          <button id="scan-btn" type="submit" class="dx-btn-primary">Audit domain</button>
+        </div>
+      </form>
+
+      <div class="dx-presets" role="group" aria-label="Domain presets">
+        <span class="dx-presets-label">1-click presets:</span>
+        <button type="button" class="dx-preset-btn" data-preset="github.com">github.com</button>
+        <button type="button" class="dx-preset-btn" data-preset="gmail.com">gmail.com</button>
+        <button type="button" class="dx-preset-btn" data-preset="cloudflare.com">cloudflare.com</button>
+        <button type="button" class="dx-preset-btn dx-preset-broken" data-preset="demo-broken.example">demo-broken.example (broken)</button>
+      </div>
+
+      <div id="status-banner" class="dx-banner hidden" role="status"></div>
+    </section>
+
+    <main class="dx-workspace">
+      <div class="dx-main-col">
+        <section id="report-root" class="dx-report-root">
+          <div class="dx-empty-state">
+            <div class="dx-empty-icon">⚡</div>
+            <h2>Audit any domain without signing up</h2>
+            <p>
+              Click any preset above or enter your company domain.
+              In about a second, the engine runs a parallel <code>C41</code> fan-out across MX, recursive SPF tree (RFC 7208 10-lookup limit),
+              DMARC, 8 common DKIM selectors, MTA-STS, BIMI, and probes live SMTP <code>STARTTLS</code>.
+            </p>
+            <p class="dx-empty-hint">
+              Tip: compare <b>github.com</b> (healthy domain) against <b>demo-broken.example</b> (12/10 SPF lookups, <code>+all</code>, <code>p=none</code> + ready-made DNS patches).
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <aside class="dx-side-col">
+        <section class="dx-card dx-mirror-card">
+          <div class="dx-card-head">
+            <div>
+              <h3>Live ProcessTree SSE Mirror</h3>
+              <p class="dx-muted">Real-time parallel <code>C41</code> probes and <code>C02</code> stages over SSE</p>
+            </div>
+            <span class="dx-live-dot" title="Server-Sent Events">LIVE</span>
+          </div>
+          <div id="panel-auditor" class="dx-mirror-panel"></div>
+        </section>
+
+        <section class="dx-card dx-hood-card">
+          <div class="dx-card-head">
+            <h3>Under the Hood</h3>
+            <span class="dx-pill dx-pill-emerald">All locks PASS</span>
+          </div>
+          <ul class="dx-hood-list">
+            <li><b>0 npm dependencies:</b> native <code>node:dns/promises</code>, <code>node:net</code>, <code>node:tls</code></li>
+            <li><b>C41 Fan-Out + C03 Pool:</b> parallel probes with bounded socket concurrency (<span id="stat-pool">8</span> slots)</li>
+            <li><b>C49a SingleFlight:</b> deduplicates concurrent scans (<span id="stat-sf-exec">0</span> flights / <span id="stat-sf-coal">0</span> coalesced)</li>
+            <li><b>C17a RateLimit:</b> sliding-window VPS protection (<span id="stat-rl-window">30 req / 60s</span>)</li>
+            <li><b>Pure territories:</b> <code>auditor</code> + <code>diagnostics</code> (I/O-free L0/L2, MSI-4)</li>
+          </ul>
+          <div class="dx-hood-footer">
+            <a id="hub-link-footer" href="https://emailmakerserg.github.io/" data-telemetry="hub_click">Back to Portfolio →</a>
+            <a href="./api/doors" target="_blank" rel="noopener">API Doors JSON ↗</a>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="./kits.js"></script>
+  <script src="./skins.js"></script>
+  <script src="./mirror.js"></script>
+  <script src="./app.js?v=skin2"></script>
+</body>
+</html>
